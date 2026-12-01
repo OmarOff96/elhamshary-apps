@@ -1,0 +1,9 @@
+.git
+.gitignore
+.netlify
+.wrangler
+.cfignore
+.assetsignore
+wrangler.jsonc
+pi_pioneer_worker
+PI_LOGIN_COUNTER_SNIPPET.html

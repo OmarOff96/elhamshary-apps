@@ -16,12 +16,18 @@ const ALLOWED_APPS = new Set([
 
 function corsHeaders(origin) {
   const allow =
-    origin && (origin.endsWith(".netlify.app") || origin.endsWith(".pi") || origin.includes("localhost"))
+    origin &&
+    (origin === "https://omaroff96.github.io" ||
+      origin.endsWith(".pages.dev") ||
+      origin.endsWith(".omar-elhamshary96.workers.dev") ||
+      origin.endsWith(".netlify.app") ||
+      origin.endsWith(".pi") ||
+      origin.includes("localhost"))
       ? origin
       : "*";
   return {
     "Access-Control-Allow-Origin": allow,
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Content-Type": "application/json; charset=utf-8",
   };
@@ -37,11 +43,11 @@ export default {
       return new Response(null, { status: 204, headers });
     }
 
-    if (request.method === "GET" && (url.pathname === "/health" || url.pathname === "/")) {
-      return new Response(
-        JSON.stringify({ ok: true, service: "elhamshary-pi-pioneer-counter", apps_configured: 5, kv_bound: Boolean(env.PI_PIONEERS_KV) }),
-        { status: 200, headers }
-      );
+    if ((request.method === "GET" || request.method === "HEAD") && (url.pathname === "/health" || url.pathname === "/")) {
+      const body = request.method === "HEAD"
+        ? null
+        : JSON.stringify({ ok: true, service: "elhamshary-pi-pioneer-counter", apps_configured: 5, kv_bound: Boolean(env.PI_PIONEERS_KV) });
+      return new Response(body, { status: 200, headers });
     }
 
     if (request.method === "POST" && url.pathname === "/api/pioneer-login") {
