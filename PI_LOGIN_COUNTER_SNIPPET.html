@@ -1,0 +1,13 @@
+<!-- Paste inside each of the 5 Pi App Studio apps right after Pi.authenticate -->
+<div id='pi-pioneer-badge' style='position:fixed;bottom:8px;right:8px;background:#111827;color:#facc15;padding:4px 10px;border-radius:8px;font-size:12px;z-index:9999;'>Pi Verified: Loading...</div>
+<script>
+async function trackPioneerLogin(appKey) {
+  try {
+    const auth = await window.Pi.authenticate(['username'], function(){});
+    const u = '@' + (auth?.user?.username || 'unknown');
+    const list = JSON.parse(localStorage.getItem('pi_unique_' + appKey) || '[]');
+    if (!list.includes(u)) { list.push(u); localStorage.setItem('pi_unique_' + appKey, JSON.stringify(list)); }
+    document.getElementById('pi-pioneer-badge').innerText = 'Pi Verified: ' + u + ' | Unique: ' + list.length + '/5';
+  } catch(e) { console.log('Pi Auth pending in Pi Browser'); }
+}
+</script>
