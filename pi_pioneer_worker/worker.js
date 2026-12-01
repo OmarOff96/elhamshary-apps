@@ -37,6 +37,13 @@ export default {
       return new Response(null, { status: 204, headers });
     }
 
+    if (request.method === "GET" && (url.pathname === "/health" || url.pathname === "/")) {
+      return new Response(
+        JSON.stringify({ ok: true, service: "elhamshary-pi-pioneer-counter", apps_configured: 5, kv_bound: Boolean(env.PI_PIONEERS_KV) }),
+        { status: 200, headers }
+      );
+    }
+
     if (request.method === "POST" && url.pathname === "/api/pioneer-login") {
       let body;
       try {
