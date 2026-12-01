@@ -1,6 +1,7 @@
 name = "elhamshary-pi-pioneer-counter"
 main = "worker.js"
 compatibility_date = "2026-12-01"
+workers_dev = true
 
 [[kv_namespaces]]
 binding = "PI_PIONEERS_KV"
